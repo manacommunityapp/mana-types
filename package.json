@@ -1,0 +1,19 @@
+{
+  "name": "@mana/types",
+  "version": "0.1.0",
+  "private": false,
+  "description": "Shared Mana portal metadata, roles, permissions and API contracts.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}
