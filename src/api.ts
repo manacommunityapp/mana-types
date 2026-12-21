@@ -1,5 +1,5 @@
 /**
- * Shared API contracts consumed by @mana/api-sdk and portal apps.
+ * Shared API contracts consumed by @manacommunityapp/api-sdk and portal apps.
  * These mirror the existing frontend types for the authentication surface.
  */
 

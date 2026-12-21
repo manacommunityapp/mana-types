@@ -1,5 +1,5 @@
 {
-  "name": "@mana/types",
+  "name": "@manacommunityapp/types",
   "version": "0.1.0",
   "private": false,
   "description": "Shared Mana portal metadata, roles, permissions and API contracts.",
@@ -15,5 +15,13 @@
   },
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.1",
+    "typescript": "~6.0.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/manacommunityapp/mana-types.git"
   }
 }
