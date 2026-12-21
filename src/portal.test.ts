@@ -11,7 +11,7 @@ import {
   parseRoles,
 } from "./index";
 
-describe("@mana/types portal metadata", () => {
+describe("@manacommunityapp/types portal metadata", () => {
   it("defines all eight Mana portals with unique repos and host keys", () => {
     expect(PORTAL_IDS).toHaveLength(8);
     expect(PORTAL_LIST).toHaveLength(8);
@@ -31,7 +31,7 @@ describe("@mana/types portal metadata", () => {
   });
 });
 
-describe("@mana/types role helpers", () => {
+describe("@manacommunityapp/types role helpers", () => {
   it("normalises role names and parses comma-separated + array shapes", () => {
     expect(normalizeRole(" role_admin ")).toBe("ADMIN");
     expect(parseRoles("ROLE_ADMIN, member", ["ADMIN", "VENDOR"])).toEqual(["ADMIN", "VENDOR", "MEMBER"]);
