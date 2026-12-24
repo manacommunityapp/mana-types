@@ -16,4 +16,5 @@ export * from "./visitor";
 export * from "./parcel";
 export * from "./service-provider";
 export * from "./healthcare";
+export * from "./analytics";
 export * from "./finance";
