@@ -12,11 +12,11 @@ import {
 } from "./index";
 
 describe("@manacommunityapp/types portal metadata", () => {
-  it("defines all eight Mana portals with unique repos and host keys", () => {
-    expect(PORTAL_IDS).toHaveLength(8);
-    expect(PORTAL_LIST).toHaveLength(8);
-    expect(new Set(PORTAL_LIST.map((p) => p.repository)).size).toBe(8);
-    expect(new Set(PORTAL_LIST.map((p) => p.hostKey)).size).toBe(8);
+  it("defines all ten Mana portals with unique repos and host keys", () => {
+    expect(PORTAL_IDS).toHaveLength(10);
+    expect(PORTAL_LIST).toHaveLength(10);
+    expect(new Set(PORTAL_LIST.map((p) => p.repository)).size).toBe(10);
+    expect(new Set(PORTAL_LIST.map((p) => p.hostKey)).size).toBe(10);
     for (const portal of PORTAL_LIST) {
       expect(portal.repository.startsWith("mana-")).toBe(true);
       expect(portal.mainModules.length).toBeGreaterThan(0);
@@ -25,6 +25,7 @@ describe("@manacommunityapp/types portal metadata", () => {
 
   it("looks up portals and validates ids", () => {
     expect(getPortal("vendor").hostKey).toBe("vendor");
+    expect(getPortal("workforce").hostKey).toBe("workforce");
     expect(PORTALS["super-admin"].hostKey).toBe("platform");
     expect(isPortalId("operations")).toBe(true);
     expect(isPortalId("unknown")).toBe(false);

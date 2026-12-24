@@ -21,6 +21,13 @@ export const ROLE_VENDOR_ADMIN = "VENDOR_ADMIN";
 export const ROLE_SPORTS_VENDOR = "SPORTS_VENDOR";
 export const ROLE_CASHIER = "CASHIER";
 export const ROLE_STAFF = "STAFF";
+export const ROLE_ACCOUNTANT = "ACCOUNTANT";
+
+// HRM / Workforce roles
+export const ROLE_HR_ADMIN = "HR_ADMIN";
+export const ROLE_HR_MANAGER = "HR_MANAGER";
+export const ROLE_HR_LINE_MANAGER = "HR_LINE_MANAGER";
+export const ROLE_HR_EMPLOYEE = "HR_EMPLOYEE";
 
 // Security / operations roles (accepted by the operations screens)
 export const ROLE_GUARD = "GUARD";
@@ -32,6 +39,13 @@ export const ROLE_SECURITY_STAFF = "SECURITY_STAFF";
 export const ROLE_DOCTOR = "DOCTOR";
 export const ROLE_HOSPITAL_ADMIN = "HOSPITAL_ADMIN";
 export const ROLE_HEALTHCARE_ADMIN = "HEALTHCARE_ADMIN";
+
+// Education roles (schools and colleges)
+export const ROLE_PRINCIPAL = "PRINCIPAL";
+export const ROLE_TEACHER = "TEACHER";
+export const ROLE_STUDENT = "STUDENT";
+export const ROLE_PARENT = "PARENT";
+export const ROLE_EDUCATION_ADMIN = "EDUCATION_ADMIN";
 
 // Local service provider roles (reserved for the service provider portal).
 export const ROLE_SERVICE_PROVIDER = "SERVICE_PROVIDER";
@@ -79,6 +93,17 @@ export const VENDOR_ROLES: readonly RoleName[] = [
   ROLE_VENDOR,
   ROLE_VENDOR_ADMIN,
   ROLE_SPORTS_VENDOR,
+];
+
+export const WORKFORCE_ROLES: readonly RoleName[] = [
+  ...STAFF_ADMIN_ROLES,
+  ...VENDOR_ROLES,
+  ROLE_HR_ADMIN,
+  ROLE_HR_MANAGER,
+  ROLE_HR_LINE_MANAGER,
+  ROLE_HR_EMPLOYEE,
+  ROLE_CASHIER,
+  ROLE_ACCOUNTANT,
 ];
 
 export function normalizeRole(role: string): RoleName {

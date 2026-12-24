@@ -75,3 +75,9 @@ export const VIEW_PARKING = "View Parking";
 export const MANAGE_PARKING = "Manage Parking";
 export const VIEW_GUARDS = "View Guards";
 export const MANAGE_GUARDS = "Manage Guards";
+
+// Education & Governance
+export const VIEW_EDUCATION = "View Education";
+export const MANAGE_EDUCATION = "Manage Education";
+export const VIEW_GOVERNANCE = "View Governance";
+export const MANAGE_GOVERNANCE = "Manage Governance";

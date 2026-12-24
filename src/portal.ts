@@ -15,6 +15,8 @@ export const PORTAL_IDS = [
   "healthcare",
   "service-provider",
   "operations",
+  "workforce",
+  "education",
 ] as const;
 
 export type PortalId = (typeof PORTAL_IDS)[number];
@@ -119,6 +121,26 @@ export const PORTALS: Record<PortalId, PortalDefinition> = {
     hostKey: "ops",
     mainModules: ["Visitor Entry", "Gate Management", "Deliveries", "Staff Tasks"],
     seededFrom: ["visitors/gate/parcels/access routes in routes.tsx", "community-ops components", "guard and guardops components", "parking management"],
+  },
+  workforce: {
+    id: "workforce",
+    name: "Mana Workforce",
+    description: "Employee lifecycle, attendance, shifts, payroll, skill passport, workforce pool, job board and forecasting.",
+    repository: "mana-workforce-portal",
+    packageName: "@manacommunityapp/workforce-portal",
+    hostKey: "workforce",
+    mainModules: ["Overview", "Directory & Attendance", "Leaves & Shifts", "Skill Passport", "Workforce Pool", "Job Board", "Duty Handover", "Integrations", "Forecasting"],
+    seededFrom: ["hrmRoutes", "mw360"],
+  },
+  education: {
+    id: "education",
+    name: "Mana Education Portal",
+    description: "Schools, colleges and campus workspace for academics, students, fees, transport and parent communication.",
+    repository: "mana-education-portal",
+    packageName: "@manacommunityapp/education-portal",
+    hostKey: "education",
+    mainModules: ["Overview", "Institutions", "Students", "Academics", "Campus", "Fees & Finance"],
+    seededFrom: ["education routes", "academy routes", "school-bus routes"],
   },
 };
 
