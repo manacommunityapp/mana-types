@@ -10,16 +10,20 @@ export type Permission = string;
 
 // Community / resident
 export const VIEW_FEED = "View Feed";
+export const DELETE_POST = "Delete Post";
 export const VIEW_MARKETPLACE = "View Marketplace";
 export const CREATE_LISTING = "Create Listing";
 export const VIEW_EVENTS = "View Events";
 export const VIEW_RESOURCE_BOOKING = "View Resource Booking";
+export const VIEW_BOOKING_ANALYTICS = "View Booking Analytics";
 export const REGISTER_EVENT = "Register Event";
 export const VIEW_NOTICES = "View Notices";
+export const CREATE_NOTICE = "Create Notice";
 export const VIEW_TICKETS = "View Tickets";
 export const MANAGE_TICKETS = "Manage Tickets";
 export const VIEW_FINANCE = "View Finance";
 export const VIEW_POLLS = "View Polls";
+export const CREATE_POLL = "Create Poll";
 export const VIEW_JOBS = "View Jobs";
 export const VIEW_EMERGENCY = "View Emergency";
 export const VIEW_HOME_SERVICE = "View Home Service";
