@@ -21,3 +21,4 @@ export * from "./hrm";
 export * from "./hub";
 export * from "./procurement";
 export * from "./crm";
+export * from "./ecosystem";
