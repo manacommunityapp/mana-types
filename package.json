@@ -1,6 +1,6 @@
 {
   "name": "@manacommunityapp/types",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "private": false,
   "description": "Shared Mana portal metadata, roles, permissions and API contracts.",
   "type": "module",
