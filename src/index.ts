@@ -23,4 +23,3 @@ export * from "./procurement";
 export * from "./crm";
 export * from "./ecosystem";
 export * from "./academy";
-export * from "./fresh";
