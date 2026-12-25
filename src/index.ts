@@ -19,3 +19,4 @@ export * from "./healthcare";
 export * from "./analytics";
 export * from "./hrm";
 export * from "./hub";
+export * from "./procurement";
