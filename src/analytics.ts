@@ -6,7 +6,7 @@ export type AnalyticsSeverity = "INFO" | "WARNING" | "CRITICAL";
 
 export type AnalyticsChartType = "LINE" | "BAR" | "DONUT" | "FUNNEL";
 
-export type AnalyticsScope = "COMMUNITY" | "PLATFORM" | "PERSONAL";
+export type AnalyticsScope = "COMMUNITY" | "PLATFORM" | "WORKSPACE" | "PERSONAL";
 
 export interface AnalyticsPageInfo {
   key: string;
