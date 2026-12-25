@@ -80,10 +80,149 @@ export interface WellnessProfileSummary {
 }
 
 export interface WellnessBasketPlanSummary {
+  planType: "BASIC" | "PREMIUM" | string;
+  displayName: string;
+  description: string;
+  pricePerMonth: number;
+  pricePerDelivery: number;
+  deliveriesPerMonth: number;
+  includedFeatures: string[];
+  boxContentsSummary: string[];
+}
+
+export interface WellnessNutritionSummary {
+  id?: number;
+  productId: number;
+  productName: string;
+  category: string;
+  energyKcal: number;
+  proteinG: number;
+  carbsG: number;
+  sugarG?: number;
+  fatG: number;
+  saturatedFatG?: number;
+  fibreG?: number;
+  sodiumMg?: number;
+  glycemicIndex?: number;
+  perServingG: number;
+  goalTags: string[];
+  allergenFlags: string[];
+}
+
+export interface WellnessMenuDaySummary {
+  deliveryDate: string;
+  dayOfWeekName: string;
+  dayOfWeek: number;
+  planType: string;
+  products: WellnessNutritionSummary[];
+  alternativeProducts: WellnessNutritionSummary[];
+  totalEnergyKcal: number;
+  totalProteinG: number;
+  totalCarbsG: number;
+  totalFatG: number;
+  totalFibreG: number;
+  dietitianNotes?: string | null;
+  isSwapped: boolean;
+  activeSwapId?: number | null;
+  activeSwapStatus?: string | null;
+}
+
+export interface WellnessMenuWeekSummary {
+  cycleWeek: number;
+  weekStartDate: string;
+  weekEndDate: string;
+  planType: string;
+  days: WellnessMenuDaySummary[];
+  isSwapWindowOpen: boolean;
+  swapWindowCloseMessage: string;
+}
+
+export interface WellnessSubscriberSummary {
   id: number;
-  name: string;
-  price: number;
-  intervalDays?: number;
+  userId: number;
+  planType: string;
+  portionSize: string;
+  goalType?: string | null;
+  dislikedIngredients: string[];
+  extraNotes?: string | null;
+  subscriptionStatus: "ACTIVE" | "PAUSED" | "CANCELLED" | string;
+  pauseFrom?: string | null;
+  pauseUntil?: string | null;
+  clusterId?: number | null;
+  clusterSocietyName?: string | null;
+  clusterStatus?: string | null;
+  clusterCurrentSubscribers: number;
+  clusterActivationThreshold: number;
+  createdAt: string;
+}
+
+export interface WellnessSubscribePayload {
+  planType: "BASIC" | "PREMIUM" | string;
+  portionSize?: "SMALL" | "STANDARD" | "LARGE" | string;
+  goalType?: string;
+  dislikedIngredients?: string[];
+  extraNotes?: string;
+  societyName?: string;
+  block?: string;
+  flatNo?: string;
+}
+
+export interface WellnessPausePayload {
+  pauseFrom: string;
+  pauseUntil: string;
+  reason?: string;
+}
+
+export interface WellnessSwapWindowStatus {
+  isOpen: boolean;
+  message: string;
+  window: string;
+}
+
+export interface WellnessSwapRequestPayload {
+  deliveryDate: string;
+  originalProductId: number;
+  requestedProductId: number;
+  reason?: string;
+}
+
+export interface WellnessSwapSummary {
+  id: number;
+  subscriberPreferenceId: number;
+  userId: number;
+  deliveryDate: string;
+  originalProductId: number;
+  originalProductName: string;
+  requestedProductId: number;
+  requestedProductName: string;
+  status: "PENDING" | "APPROVED" | "REJECTED" | string;
+  rejectionReason?: string | null;
+  requestedAt: string;
+  resolvedAt?: string | null;
+}
+
+export interface WellnessClusterSummary {
+  id: number;
+  communityId?: number | null;
+  societyName: string;
+  block?: string | null;
+  city: string;
+  lat?: number | null;
+  lng?: number | null;
+  status: "PENDING" | "ACTIVE" | "SUSPENDED" | string;
+  currentSubscriberCount: number;
+  activationThreshold: number;
+  maxCapacity: number;
+  deliveryStartTime: string;
+  deliveryEndTime: string;
+  isActivated: boolean;
+  subscribersNeededForActivation: number;
+}
+
+export interface WellnessDailyOrdersResult {
+  targetDate: string;
+  ordersGenerated: number;
+  status: string;
 }
 
 export interface SchoolBusSummary {
