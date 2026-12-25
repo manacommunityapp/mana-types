@@ -93,6 +93,24 @@ export interface HealthFamilyMemberItem {
   bloodGroup?: string | null;
 }
 
+export interface HealthCareJourneyStepItem {
+  stage: string;
+  label: string;
+  completed: boolean;
+  completedAt?: string | null;
+}
+
+export interface HealthCareJourneyItem {
+  id: number;
+  careJourneyUuid: string;
+  patientId: string;
+  appointmentUuid?: string | null;
+  currentStage: string;
+  steps: HealthCareJourneyStepItem[];
+  startedAt?: string | null;
+  updatedAt?: string | null;
+}
+
 export interface HealthMedicalRecordItem {
   id: number;
   patientId: string;
