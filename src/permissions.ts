@@ -63,9 +63,13 @@ export const VIEW_SERVICE_REQUESTS = "View Service Requests";
 export const VIEW_WORK_ORDERS = "View Work Orders";
 export const MANAGE_WORKER = "Manage Worker";
 
-// Healthcare (reserved for the healthcare portal)
+// Healthcare office records: view only, or view and change
 export const VIEW_HEALTHCARE_ADMIN = "View Healthcare Admin";
 export const MANAGE_HEALTHCARE = "Manage Healthcare";
+
+// HR. These open the workforce portal; what a person may do there depends on their HR role in each organisation.
+export const VIEW_HRM = "View HRM";
+export const MANAGE_HRM = "Manage HRM";
 
 // Operations / security
 export const VIEW_VISITORS = "View Visitors";

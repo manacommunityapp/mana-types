@@ -1,8 +1,12 @@
+export type HrmRole = "HR_ADMIN" | "HR_MANAGER" | "MANAGER" | "EMPLOYEE";
+
 export interface HrOrganizationSummary {
   id: number;
   organizationName: string;
   organizationType: string;
   status?: string;
+  /** The signed-in person's highest HR role in this organisation. Empty when they do not work there. */
+  myRole?: HrmRole | null;
 }
 
 export interface HrEmployeeSummary {
