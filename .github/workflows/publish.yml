@@ -29,6 +29,8 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Type-check package
         run: npm run typecheck
+      - name: Run unit tests
+        run: npx vitest run
       - name: Publish to GitHub Packages
         run: npm publish --registry=https://npm.pkg.github.com
         env:
