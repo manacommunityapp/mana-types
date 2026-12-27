@@ -24,6 +24,7 @@ describe("@manacommunityapp/types portal metadata", () => {
   });
 
   it("looks up portals and validates ids", () => {
+    expect(getPortal("resident").hostKey).toBe("resident");
     expect(getPortal("vendor").hostKey).toBe("vendor");
     expect(getPortal("workforce").hostKey).toBe("workforce");
     expect(PORTALS["super-admin"].hostKey).toBe("platform");

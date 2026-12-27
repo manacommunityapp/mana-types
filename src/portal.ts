@@ -48,7 +48,7 @@ export const PORTALS: Record<PortalId, PortalDefinition> = {
     description: "Resident web/mobile experience for community life.",
     repository: "mana-resident-app",
     packageName: "@manacommunityapp/resident-app",
-    hostKey: "app",
+    hostKey: "resident",
     mainModules: ["Dashboard", "Community", "Activities", "Marketplace", "Jewellery", "Bookings", "My Mana"],
     seededFrom: ["core resident routes in routes.tsx", "communityRoutes", "financeRoutes (resident views)", "sportsRoutes (resident views)", "marketplace", "jewellery", "foodRoutes", "servicesRoutes", "cpnRoutes"],
   },
