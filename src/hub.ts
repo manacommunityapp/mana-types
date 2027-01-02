@@ -38,11 +38,25 @@ export interface SocialGroupSummary {
   joined?: boolean;
 }
 
+export interface ChatContactSummary {
+  id: number;
+  name: string;
+  role?: string | null;
+  avatarInitials?: string | null;
+  isOnline?: boolean;
+  isVerified?: boolean;
+  lastSeenAt?: string | null;
+}
+
 export interface ChatConversationSummary {
   id: number;
   title?: string | null;
   type?: string | null;
+  isGroup?: boolean;
+  contact?: ChatContactSummary | null;
   lastMessage?: string | null;
+  lastMessageAt?: string | null;
+  unreadCount?: number;
   updatedAt?: string | null;
 }
 
@@ -51,8 +65,99 @@ export interface ChatMessageSummary {
   conversationId?: number;
   senderId?: number;
   senderName?: string | null;
+  type?: string | null;
   content: string;
   createdAt?: string | null;
+}
+
+export interface CommMemberSummary {
+  userId: number;
+  fullName: string;
+  role?: string | null;
+  flatNo?: string | null;
+  isOnline?: boolean;
+  lastSeenAt?: string | null;
+}
+
+export interface CommAttachmentSummary {
+  id: string;
+  fileName?: string | null;
+  mimeType: string;
+  url?: string | null;
+  thumbnailUrl?: string | null;
+  sizeBytes?: number;
+}
+
+export interface CommReactionSummary {
+  emoji: string;
+  count: number;
+  reactedByMe: boolean;
+}
+
+export interface CommConversationSummary {
+  id: string;
+  legacyId?: number | null;
+  communityId?: number | null;
+  scope?: string | null;
+  type: string;
+  title?: string | null;
+  description?: string | null;
+  contextType?: string | null;
+  contextId?: string | null;
+  broadcastOnly?: boolean;
+  isGroup: boolean;
+  isMuted?: boolean;
+  isArchived?: boolean;
+  isPinned?: boolean;
+  lastMessageSeq: number;
+  lastMessagePreview?: string | null;
+  lastMessageAt?: string | null;
+  unreadCount: number;
+  memberCount: number;
+  directPeer?: CommMemberSummary | null;
+  members?: CommMemberSummary[];
+}
+
+export interface CommMessageSummary {
+  id: string;
+  conversationId: string;
+  seqNo: number;
+  senderId: number;
+  senderName: string;
+  clientMessageId?: string | null;
+  messageType: string;
+  content?: string | null;
+  replyToMessageId?: string | null;
+  isEdited?: boolean;
+  isDeleted?: boolean;
+  isPinned?: boolean;
+  isStarredByMe?: boolean;
+  attachments?: CommAttachmentSummary[];
+  reactions?: CommReactionSummary[];
+  createdAt: string;
+}
+
+export interface CommMessagePageSummary {
+  messages: CommMessageSummary[];
+  nextBeforeSeq?: number | null;
+  hasMore: boolean;
+  latestSeq: number;
+}
+
+export interface CommSendMessageRequest {
+  messageType?: string;
+  content?: string;
+  clientMessageId?: string;
+  replyToMessageId?: string;
+  metadata?: Record<string, unknown>;
+}
+
+export interface CommContextThreadRequest {
+  contextType: string;
+  contextId: string;
+  title: string;
+  participantUserIds?: number[];
+  communityId?: number;
 }
 
 export interface CommunityNoticeSummary {
@@ -221,4 +326,117 @@ export interface EducationCourseSummary {
   title?: string | null;
   name?: string | null;
   code?: string | null;
+}
+
+export type CalendarType =
+  | "MY_CALENDAR"
+  | "FAMILY_CALENDAR"
+  | "COMMUNITY_CALENDAR"
+  | "SPORTS_CALENDAR"
+  | "PAYMENT_DUES"
+  | "APPOINTMENT_CALENDAR"
+  | "STAFF_SCHEDULE"
+  | "TRIP_EVENT_CALENDAR";
+
+export interface CalendarEventDto {
+  id: string;
+  title: string;
+  description?: string | null;
+  location?: string | null;
+  startTime: string;
+  endTime: string;
+  allDay: boolean;
+  timezone: string;
+  calendarType: CalendarType;
+  eventSource: string;
+  sourceId: string;
+  color: string;
+  isCancelled: boolean;
+  hasReminder: boolean;
+  deepLinkType: string;
+  deepLinkId: string;
+  metadata?: Record<string, unknown> | null;
+}
+
+export interface PersonalEventRequest {
+  title: string;
+  description?: string;
+  location?: string;
+  startTime: string;
+  endTime: string;
+  allDay?: boolean;
+  timezone?: string;
+  calendarType: CalendarType;
+  rrule?: string;
+  color?: string;
+}
+
+export interface CalendarReminderRequest {
+  eventSource: string;
+  sourceId: string;
+  minutesBefore: number;
+  eventStartTime: string;
+}
+
+export interface FamilyCalendarMemberSummary {
+  id: number;
+  familyId: number;
+  userId: number;
+  role?: string | null;
+}
+
+export type CalendarDomain =
+  | "EVENT"
+  | "POOJA"
+  | "SPORTS"
+  | "ACADEMY"
+  | "TRIP"
+  | "GOVERNANCE"
+  | "GROUP_BUY_PICKUP"
+  | "BOOKING"
+  | "PAYMENT"
+  | "MAINTENANCE"
+  | "COMMUNITY_MARKET";
+
+export interface ManaCalendarEventItem {
+  id: string;
+  domain: CalendarDomain;
+  title: string;
+  description?: string | null;
+  location?: string | null;
+  startTime: string;
+  endTime: string;
+  isAllDay: boolean;
+  priority: "CRITICAL" | "HIGH" | "NORMAL" | "LOW";
+  badge?: string | null;
+  color: string;
+  icon: string;
+  organizerName?: string | null;
+  targetRoute: string;
+  actionLabel: string;
+  isMyItem: boolean;
+  googleCalendarUrl?: string | null;
+}
+
+export interface CreateManaCalendarEventRequest {
+  domain: CalendarDomain;
+  title: string;
+  description?: string;
+  location?: string;
+  startTime: string;
+  endTime: string;
+  isAllDay?: boolean;
+  priority?: "CRITICAL" | "HIGH" | "NORMAL" | "LOW";
+  badge?: string;
+  targetRoute?: string;
+  actionLabel?: string;
+  organizerName?: string;
+  targetTower?: string;
+}
+
+export interface CalendarMonthSummary {
+  yearMonth: string;
+  dateCounts: Record<string, number>;
+  dateDomains: Record<string, string[]>;
+  totalEvents: number;
 }
